@@ -1,0 +1,22 @@
+# Core. These are the only ones you need for the schema, tenant, data,
+# metric and baseline modules, which is most of the interesting code.
+pyyaml>=6.0.2
+
+# Training and inference. Install these when you move past --dry-run.
+torch>=2.5.0
+transformers>=4.48.0
+peft>=0.14.0
+accelerate>=1.3.0
+datasets>=3.2.0
+bitsandbytes>=0.45.0        # only needed for QLoRA-style 4-bit training
+
+# Evaluation and reporting
+numpy>=2.0.0
+pandas>=2.2.0
+matplotlib>=3.9.0
+
+# Optional, add when you need them:
+#   vllm>=0.7.0             fast batched inference for the eval sweeps
+#   sentence-transformers   dense retrieval baseline, to replace BM25
+#   outlines>=0.1.0         grammar-constrained decoding
+#   wandb                   experiment tracking

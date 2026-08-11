@@ -1,0 +1,45 @@
+# Default configuration. Copy this file, do not edit it in place: the diff
+# between your config and this one is a record of what you actually changed,
+# and that record belongs in experiments/log_template.md.
+
+seed: 0
+
+model:
+  # Start at 1.5B. Drop to 0.5B when you want a fast iteration loop, and only
+  # move to 3B once the pipeline is stable, because the ablation grid is what
+  # costs you time, not any single run.
+  name: Qwen/Qwen2.5-1.5B-Instruct
+  dtype: bfloat16
+
+adapter:
+  rank: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj]
+
+train:
+  epochs: 3
+  lr: 2.0e-4
+  batch_size: 8
+  max_length: 1024
+  log_every: 20
+
+data:
+  n_tenants: 64          # size of the synthetic tenant population
+  n_custom_fields: 6     # custom fields added per object per tenant
+  n_examples_per_tenant: 300
+
+eval:
+  n_eval_examples: 100
+  max_new_tokens: 128
+  batch_size: 8
+
+drift:
+  n_steps: 4             # admin edits in the timeline
+  replay_size: 60        # pre-drift examples replayed during a drift update
+  ortho_scale: 0.5       # weight on the O-LoRA orthogonality penalty
+
+paths:
+  data_root: runs/data
+  adapter_root: runs/adapters
+  results_root: runs/results
